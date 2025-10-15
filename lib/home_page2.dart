@@ -44,8 +44,12 @@ class ListingItemPage extends StatelessWidget {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             Text(
-              item.harga,
-              style: const TextStyle(fontSize: 20, color: Colors.green, fontWeight: FontWeight.bold),
+              item.formattedHarga, // BENAR: item.formattedHarga adalah String ("Rp 1.500.000")
+              style: const TextStyle(
+                fontSize: 20,
+                color: Colors.green,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ],
         ),

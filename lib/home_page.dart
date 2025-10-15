@@ -1,11 +1,53 @@
 import 'package:flutter/material.dart';
 import 'package:getwidget/getwidget.dart';
+import 'package:device_info_plus/device_info_plus.dart';
+import 'dart:io' show Platform;
+
 import 'home_page2.dart';
 import 'model/source_model.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   final String username;
   const HomePage({super.key, required this.username});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  String deviceInfo = "Mendeteksi perangkat...";
+
+  @override
+  void initState() {
+    super.initState();
+    _getDeviceInfo();
+  }
+
+  Future<void> _getDeviceInfo() async {
+    DeviceInfoPlugin deviceInfoPlugin = DeviceInfoPlugin();
+    String info = "";
+
+    try {
+      if (Platform.isAndroid) {
+        var androidInfo = await deviceInfoPlugin.androidInfo;
+        info = "Platform: Android | Model: ${androidInfo.model}";
+      } else if (Platform.isIOS) {
+        var iosInfo = await deviceInfoPlugin.iosInfo;
+        info = "Platform: iOS | Model: ${iosInfo.model}";
+      } else if (Platform.isWindows) {
+        var windowsInfo = await deviceInfoPlugin.windowsInfo;
+        info = "Platform: Windows | Model: ${windowsInfo.computerName}";
+      } else {
+        info = "Platform tidak dikenali.";
+      }
+    } catch (e) {
+      info = "Gagal mendapatkan info perangkat.";
+    }
+
+    setState(() {
+      deviceInfo = info;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +59,7 @@ class HomePage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Profile di kiri atas
+                // 🔹 Profile di kiri atas
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Row(
@@ -33,7 +75,7 @@ class HomePage extends StatelessWidget {
                       ),
                       const SizedBox(width: 12),
                       Text(
-                        username,
+                        widget.username,
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
@@ -42,15 +84,36 @@ class HomePage extends StatelessWidget {
                     ],
                   ),
                 ),
+
+                // 🔹 Info perangkat
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Text(
+                    deviceInfo,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: Colors.grey,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ),
+
                 const SizedBox(height: 16),
+
+                // 🔹 Judul daftar barang
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.0),
                   child: Text(
                     'Daftar Barang:',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 8),
+
+                // 🔹 List barang
                 ListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -80,7 +143,8 @@ class HomePage extends StatelessWidget {
                         onTap: () {
                           Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (context) => ListingItemPage(item: item),
+                              builder: (context) =>
+                                  ListingItemPage(item: item),
                             ),
                           );
                         },
