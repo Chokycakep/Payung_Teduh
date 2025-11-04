@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'home_page.dart';
+import 'mapscreen.dart';
 import 'register_page.dart'; // <--- tambahkan ini
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:getwidget/getwidget.dart';
@@ -52,7 +52,7 @@ class _LoginPageState extends State<LoginPage> {
       await prefs.setString('username', username);
 
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => HomePage(username: username)),
+        MaterialPageRoute(builder: (context) => MapScreen(username: username)),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -178,21 +178,20 @@ class _LoginPageState extends State<LoginPage> {
                                         ),
                                       ),
                                       const SizedBox(height: 20),
-                                     GFButton(
-                                    onPressed: _login,
-                                    text: "Login",
-                                    icon: const Icon(
-                                    Icons.login,
-                                    color: Colors.white,
-                                   ),
-                                   fullWidthButton: true,
-                                   size: GFSize.LARGE,
-                                   color: Colors.deepPurple,
-                                  shape: GFButtonShape.pills,
-                                   blockButton: true,
-                                   type: GFButtonType.solid,
-                                    ),
-
+                                      GFButton(
+                                        onPressed: _login,
+                                        text: "Login",
+                                        icon: const Icon(
+                                          Icons.login,
+                                          color: Colors.white,
+                                        ),
+                                        fullWidthButton: true,
+                                        size: GFSize.LARGE,
+                                        color: Colors.deepPurple,
+                                        shape: GFButtonShape.pills,
+                                        blockButton: true,
+                                        type: GFButtonType.solid,
+                                      ),
 
                                       const SizedBox(height: 16),
                                       // 🔹 Tambahan tombol register
